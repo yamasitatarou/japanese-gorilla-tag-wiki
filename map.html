@@ -1,5 +1,6 @@
-<html>
+<html lang="ja">
   <head>
+    <meta charset="UTF-8">
     <title>マップ！！</title>
     <link rel="icon" href="iconpng.ico">
     <style>
@@ -19,7 +20,7 @@
 		background-attachment:fixed;
 		font-size:250% !important;
 		}
-		#paddings {
+		#paddings, .paddings {
 			font-size:150% !important;
 		}
 		#maincontent {
@@ -27,6 +28,17 @@
 		}
 		img:not(#blue,#arrow) {
 			width:80%;
+		}
+		#forest, #cave, #mines, #mountain, #canyon, #city, #beach, #basement, #arcade, #monkeblocks, #ghostreactor, #bayou {
+			width:90% !important;
+			border:2mm ridge !important;
+		}
+		#paddings img {
+			width: auto;
+			height: calc(1em - 2px);
+		}
+		.site-title img {
+			height: 80px !important;
 		}
 		#phone {
 			display:initial;
@@ -57,10 +69,19 @@
           text-align:center;
           margin:0;
         }
-        #paddings {
+        .site-title {
+          font-size:48px;
+        }
+        .site-title img {
+          height: 120px;
+          width: auto;
+          vertical-align: middle;
+        }
+        #paddings, .paddings {
           margin:0;
         }
         #string {
+          display:inline;
           font-size:125%;
         }
         #blue {
@@ -68,13 +89,24 @@
           right:0;
           margin:auto;
           top:0;
+          width:25%;
         }
-        #forest, #cave, #mines,#mountain {
-          border: 4mm ridge;
+        #forest, #cave, #mines, #mountain {
+          border:4mm ridge;
+          width:50%;
         }
-	#canyon, #city {
-	  border: 4mm ridge;
-	}
+        #canyon, #city {
+          border:4mm ridge;
+          width:50%;
+        }
+        #beach, #basement, #arcade, #monkeblocks, #ghostreactor, #bayou {
+          border:4mm ridge;
+          width:50%;
+        }
+        .heading-paragraph {
+          display:block;
+          margin:1em 0;
+        }
 	#arrow {
 		z-index:25;
 		position:fixed;
@@ -86,14 +118,14 @@
     </style>
   </head>
     <body>
-	    <a href=#paddings><img src=uparrow.png id=arrow></a>
-	<img src=backgroundphone.png id=phone>
-        <div id="maincontent"><font size="25%" id="paddings">Gorilla Tag Wiki in japanese</font>
+	    <a href="#paddings"><img src="uparrow.png" alt="ページ上部へ戻る" id="arrow"></a>
+	<img src="backgroundphone.png" alt="" id="phone">
+        <div id="maincontent"><span class="site-title" id="paddings"><img src="minilogo.png" alt="Gorilla Tag Wiki in japanese"></span>
             <br>
-            <h1 id="paddings">
-                日本人向けゴリラタグウィキ<img src="blue.png" width="25%" id="blue" style="width:25% !important;">
+            <h1 class="paddings">
+                日本人向けゴリラタグウィキ<img src="blue.png" alt="青いゴリラ" id="blue">
             </h1>
-            <span id="string">
+            <div id="string">
 		<br>
 		ヒント：ホームページに戻るには上の文字をクリックする
 		<br>
@@ -109,16 +141,16 @@
                 <br>
                 有名なマップから紹介していきます
                 <br>
-                <h1><p id=フォレスト>フォレスト FOREST</h1><img src="background.png" width="50%" id="forest">
+                <h1><span class="heading-paragraph" id="フォレスト">フォレスト FOREST</span></h1><img src="background.png" alt="フォレスト" id="forest">
                 <br>
                 フォレストという場所はこのサイトの背景になっている場所でゴリラタグで最初に来ることになるマップです
                 <br>
                 ここには木が生い茂っており非常に練習に向いています。
                 <br>
                 壁ジャンプを練習するためにある木の板もあるため初心者にもやさしいところです
-                </p>
+                <p></p>
                 <br>
-		<h1><p id=キャニオン>キャニオン CANYON</h1><img src="canyon.jpeg" width="50%" id="canyon">
+		<h1><span class="heading-paragraph" id="キャニオン">キャニオン CANYON</span></h1><img src="canyon.jpeg" alt="キャニオン" id="canyon">
                 <br>
                 キャニオンという場所は砂漠みたいな見た目をしていて高低差が激しいです
                 <br>
@@ -129,14 +161,14 @@
                 キャニオンやこの後紹介するビーチなどのマップには縄というものがあり、グリップボタンを押すことでつかめます。
                 <br>
                 そして勢いをつけてつかむと物理演算がうごいてぶらんぶらんします。
-                </p>
-		<h1><p id=シティ>シティ CITY</h1><img src=city.png id=city width=50%>
+                <p></p>
+		<h1><span class="heading-paragraph" id="シティ">シティ CITY</span></h1><img src="city.png" alt="シティ" id="city">
 		<br>
 		シティという場所は主に買い物をするゴリラストアというところがメインです。
 		<br>
 		そのほかの用途はアイテムを身に着けたり、モンケビッズというナンバーバッチの数値を上げるなどです。
-		</p>
-		<p id=ケーブ><h1>ケーブ CAVE</h1><img src=cave.jpeg id=cave width=50%>
+		<p></p>
+		<p id="ケーブ"></p><h1>ケーブ CAVE</h1><img src="cave.jpeg" alt="ケーブ" id="cave">
 		<br>
 		ケーブという場所では主に二つのエリアに分かれています。そのうちの一つはフォレストにあるでかい切り株の中
 		<br>
@@ -145,32 +177,118 @@
 		そしてその中でも特徴的なものはコウモリです。グリップボタンでつかめることができ、つかんだら羽を閉じて丸まります。
 		<br>
 		もう一つのエリアは水が通っている道の横からアクセスすることができ、そこにはでかい鉱石がいっぱいあります。
-		</p>
-		<h1><p id=マインズ>マインズ MINES</h1><img src=mines.jpg id=mines width=50%>
+		<p></p>
+		<h1><span class="heading-paragraph" id="マインズ">マインズ MINES</span></h1><img src="mines.jpg" alt="マインズ" id="mines">
 		<br>
 		マインズという場所では前回紹介したケーブの後者からアクセスすることができます。そしてこのマップの特徴的な
 		<br>
 		ところはトロッコが所々に置いてあったり、怖いエリアのゴーストリアクターというところにつながる道があったりと
 		<br>
 		重要な立ち位置のエリアです。
-		</p>
-		<h1><p id=マウンテン>マウンテン MOUNTAIN</h1><img src=mountain.png width=50% id=mountain>
+		<p></p>
+		<h1><span class="heading-paragraph" id="マウンテン">マウンテン MOUNTAIN</span></h1><img src="mountain.png" alt="マウンテン" id="mountain">
 		<br>
 		マウンテンという場所では主に氷がテーマとなっていて体や手が当たると滑るようになっています。
-		<br>
-		エリア上部にはスライダーが設置されておりちょっとしたテクニックを使用すると隠しルートが通れます。
-		<br>
-		そして地面には雪が張り巡らされておりグリップボタンを押したら雪玉を拾うことができて雪玉同士を合わせると
-		<br>
-		でかい雪玉ができてでかい分雪玉を使うと自分が飛ぶ飛距離が上がります。
-		</p>
-            </span>
+		                <br>
+		                エリア上部にはスライダーが設置されておりちょっとしたテクニックを使用すると隠しルートが通れます。
+		                <br>
+		                そして地面には雪が張り巡らされておりグリップボタンを押したら雪玉を拾うことができて雪玉同士を合わせると
+		                <br>
+		                でかい雪玉ができてでかい分雪玉を使うと自分が飛ぶ飛距離が上がります。
+		                <p></p>
+		                <br>
+		                <h1><span class="heading-paragraph" id="ビーチ">ビーチ BEACH</span></h1><img src="https://static.wikia.nocookie.net/gorillatag/images/1/10/BeachBirdseye.png/revision/latest?cb=20230528231521" alt="ビーチ" id="beach" data-source="https://gorillatag.fandom.com/wiki/Beach">
+		                <br>
+		                ビーチという場所は海辺のマップで砂浜と海が広がっています。
+		                <br>
+		                ここにはヤシの木や岩があり、それらを使って移動することができます。
+		                <br>
+		                海の中にも入ることができ、水の中では浮力が働いてゆっくり落ちます。
+		                <br>
+		                ビーチには縄があり、グリップボタンでつかんでターザンのように移動できます。
+		                <p></p>
+		                <br>
+		                <h1><span class="heading-paragraph" id="ベースメント">ベースメント BASEMENT</span></h1><img src="https://static.wikia.nocookie.net/gorillatag/images/e/e7/Basement.jpg/revision/latest?cb=20230324194852" alt="ベースメント" id="basement" data-source="https://gorillatag.fandom.com/wiki/Basement">
+		                <br>
+		                ベースメントという場所は地下室のようなマップで狭い通路と部屋が続いています。
+		                <br>
+		                暗くて不気味な雰囲気で、天井が低いため大きなジャンプはしにくいです。
+		                <br>
+		                配管やダクトがあり、それらを伝って移動するのがメインになります。
+		                <br>
+		                隠し部屋や秘密の通路があるため探索が楽しいマップです。
+		                <p></p>
+		                <br>
+		                <h1><span class="heading-paragraph" id="アーケード">アーケード ARCADE</span></h1><img src="https://static.wikia.nocookie.net/gorillatag/images/9/91/Arcade.png/revision/latest?cb=20250608151613" alt="アーケード" id="arcade" data-source="https://gorillatag.fandom.com/wiki/Arcade">
+		                <br>
+		                アーケードという場所はゲームセンターのようなマップでネオンサインが光っています。
+		                <br>
+		                中にはアーケードゲーム機があり、一部は実際に遊ぶことができます。
+		                <br>
+		                占いゴリラがいて、シャイニーを払うと運勢を占ってもらえます。
+		                <br>
+		                二階にはバルコニーがあり、そこからシティ全体を見渡せます。
+		                <p></p>
+		                <br>
+		                <h1><span class="heading-paragraph" id="モンケブロックス">モンケブロックス MONKE BLOCKS</span></h1><img src="https://static.wikia.nocookie.net/gorillatag/images/9/97/GMM_Monkeblocks.png/revision/latest?cb=20260904175025" alt="モンケブロックス" id="monkeblocks" data-source="https://gorillatag.fandom.com/wiki/Monke_Blocks">
+		                <br>
+		                モンケブロックスという場所はプレイヤーが作ったマップで遊べるエリアです。
+		                <br>
+		                ポータルに入ると他のプレイヤーが作った様々なマップにアクセスできます。
+		                <br>
+		                アスレチック、レース、ホラー、パズルなど色々なジャンルがあります。
+		                <br>
+		                自分でマップを作って公開することもでき、クリエイティブな遊びができます。
+		                <p></p>
+		                <br>
+		                <h1><span class="heading-paragraph" id="ゴーストリアクター">ゴーストリアクター GHOST REACTOR</span></h1><img src="https://static.wikia.nocookie.net/gorillatag/images/9/9c/Ghost_Reactor.jpg/revision/latest?cb=20251028091620" alt="ゴーストリアクター" id="ghostreactor" data-source="https://gorillatag.fandom.com/wiki/Ghost_Reactor">
+		                <br>
+		                ゴーストリアクターという場所は廃墟になった原子力発電所のようなマップです。
+		                <br>
+		                上層・中層・下層の三層構造になっていて、下に行くほど危険になります。
+		                <br>
+		                モンスター（ルーシー、研究者、虫、ドリルモンスターなど）が徘徊しています。
+		                <br>
+		                懐中電灯やガジェットを使って探索し、アイテムを集めるホラー要素の強いマップです。
+		                <p></p>
+		                <br>
+		                <h1><span class="heading-paragraph" id="バイユー">バイユー BAYOU</span></h1><img src="https://static.wikia.nocookie.net/gorillatag/images/4/44/BayouMap.jpg/revision/latest?cb=20240921104130" alt="バイユー" id="bayou" data-source="https://gorillatag.fandom.com/wiki/Bayou">
+		                <br>
+		                バイユーという場所は沼地のようなマップで木々が水面から生えています。
+		                                <br>
+		                                水面を移動するために木の幹や枝、縄を使って進みます。
+		                                <br>
+		                                霧がかっていて視界が悪く、不気味な雰囲気があります。
+		                                <br>
+		                                夜になるとホタルが光り、幻想的な景色になります。
+		                                <p></p>
+		                                <br>
+		                                <hr>
+		                                <h1>参考・画像出典</h1>
+		                                <br>
+		                                本ページのマップ情報および画像は以下の公式・信頼できる情報源を参考にしています。<br>
+		                                <br>
+		                                <b>Gorilla Tag 公式 Wiki (Fandom)</b><br>
+		                                <a href="https://gorillatag.fandom.com/wiki/Beach" target="_blank">Beach - Gorilla Tag Wiki</a><br>
+		                                <a href="https://gorillatag.fandom.com/wiki/Basement" target="_blank">Basement - Gorilla Tag Wiki</a><br>
+		                                <a href="https://gorillatag.fandom.com/wiki/Arcade" target="_blank">Arcade - Gorilla Tag Wiki</a><br>
+		                                <a href="https://gorillatag.fandom.com/wiki/Monke_Blocks" target="_blank">Monke Blocks - Gorilla Tag Wiki</a><br>
+		                                <a href="https://gorillatag.fandom.com/wiki/Ghost_Reactor" target="_blank">Ghost Reactor - Gorilla Tag Wiki</a><br>
+		                                <a href="https://gorillatag.fandom.com/wiki/Bayou" target="_blank">Bayou - Gorilla Tag Wiki</a><br>
+		                                <br>
+		                                <b>Gorilla Tag 公式 Steam ページ</b><br>
+		                                <a href="https://store.steampowered.com/app/1533390/Gorilla_Tag/" target="_blank">Steam ストアページ</a><br>
+		                                <a href="https://steamcommunity.com/app/1533390/announcements/" target="_blank">公式アップデート履歴</a><br>
+		                                <br>
+		                                <b>公式サイト</b><br>
+		                                <a href="https://gorillatagvr.com/" target="_blank">gorillatagvr.com</a>
+            </div>
 	</div>
 	<script>
 		//パディング
 		var padding = document.getElementById("paddings");
 		//ホームに戻る
-		padding.addEventListener("click",() => {	
+		padding.addEventListener("click",() => {
 			window.location.href = "https://gorillatagwiki.f5.si";
 		});
 	</script>

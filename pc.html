@@ -1,0 +1,157 @@
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <style>
+            body {
+                margin:0;
+                font-family:"x12y12pxMaruMinya";
+                background-color:green;
+                color:white;
+                font-size:250%;
+            }
+            #header {
+                position:absolute;
+                top:0;
+                left:0;
+            }
+            #main {
+                position:absolute;
+                top:0;
+                left:15%;
+            }
+        </style>
+        <title>Gorilla OS</title>
+    </head>
+    <body>
+        <!--左側の項目-->
+        <div id="header"><div id="room">ROOM</div>
+            <br><div id="nana">NAME</div>
+            <br><div id="color">COLOR</div>
+            <br><div id="turn">TURN</div>
+            <br><div id="mic">MIC</div>
+            <br><div id="queue">QUEUE</div>
+            <br><div id="group">GROUP</div>
+            <br><div id="voice">VOICE</div>
+            <br><div id="items">ITEMS</div>
+            <br><div id="crdts">CRDTS</div>
+        </div>
+        <!--メインコンテンツ-->
+        <div id="main">いいい</div>
+        <script>
+            const main = document.getElementById("main");
+            const menuItems = {
+                room: document.getElementById("room"),
+                nana: document.getElementById("nana"),
+                color: document.getElementById("color")
+            };
+            const menuLabels = {
+                room: menuItems.room.textContent,
+                nana: menuItems.nana.textContent,
+                color: menuItems.color.textContent
+            };
+            const playersOnline = Math.floor(Math.random() * 50000);
+            let selectedMenu = "room";
+            let roomInput = "";
+            let currentRoom = "-NOT IN A ROOM-";
+            let nameInput = "";
+            let currentName = "GORILLA";
+
+            function updateMenu() {
+                Object.entries(menuItems).forEach(([name, element]) => {
+                    element.textContent = menuLabels[name] + (name === selectedMenu ? " <-" : "");
+                });
+            }
+
+            function renderRoom() {
+                main.innerHTML = `PRESS ENTER TO JOIN OR CREATE A CUSTOM ROOM WITH THE ENTERED CODE. PRESS OPTION 1 TO DISCONNECT FROM THE CURRENT ROOM.
+                <br>
+                <br>CURRENT ROOM: <span id="now"></span>
+                <br>
+                <br>PLAYERS ONLINE: <span id="online"></span>
+                <br>
+                <br>ROOM TO JOIN:<span id="roomer"></span>`;
+                document.getElementById("now").textContent = currentRoom;
+                document.getElementById("online").textContent = playersOnline;
+                document.getElementById("roomer").textContent = roomInput;
+            }
+
+            function renderName() {
+                main.innerHTML = `PRESS ENTER TO CHANGE YOUR NAME TO THE ENTERED NEW NAME.
+                <br>
+                <br>CURRENT NAME: <span id="nanana"></span>
+                <br>
+                <br> NEW NAME: <span id="nanamer"></span>`;
+                document.getElementById("nanana").textContent = currentName;
+                document.getElementById("nanamer").textContent = nameInput;
+            }
+
+            function renderColor() {
+                main.innerHTML = `USE THE OPTIONS BUTTONS TO SELECT THE COLOR TO UPDATE, THEN PRESS 0-9 TO SET A NEW VALUE.
+                <br>
+                <br>RED: 9
+                <br>GREEN: 9
+                <br>BLUE: 9`;
+            }
+
+            function selectMenu(name) {
+                selectedMenu = name;
+                updateMenu();
+                if (name === "room") {
+                    renderRoom();
+                } else if (name === "nana") {
+                    renderName();
+                } else {
+                    renderColor();
+                }
+            }
+
+            function handleTextInput(e, input) {
+                if (e.key === "Backspace") {
+                    e.preventDefault();
+                    return input.slice(0, -1);
+                }
+                if (!e.ctrlKey && !e.metaKey && !e.altKey && e.key.length === 1) {
+                    return input + e.key;
+                }
+                return input;
+            }
+
+            updateMenu();
+            renderRoom();
+
+            addEventListener("keydown", (e) => {
+                if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                    if (selectedMenu === "room" && e.key === "ArrowDown") {
+                        e.preventDefault();
+                        selectMenu("nana");
+                    } else if (selectedMenu === "nana") {
+                        e.preventDefault();
+                        selectMenu(e.key === "ArrowDown" ? "color" : "room");
+                    } else if (selectedMenu === "color" && e.key === "ArrowUp") {
+                        e.preventDefault();
+                        selectMenu("nana");
+                    }
+                    return;
+                }
+
+                if (selectedMenu === "room") {
+                    if (e.key === "Enter") {
+                        currentRoom = roomInput;
+                        document.getElementById("now").textContent = currentRoom;
+                    } else {
+                        roomInput = handleTextInput(e, roomInput);
+                        document.getElementById("roomer").textContent = roomInput;
+                    }
+                } else if (selectedMenu === "nana") {
+                    if (e.key === "Enter") {
+                        currentName = nameInput;
+                        document.getElementById("nanana").textContent = currentName;
+                    } else {
+                        nameInput = handleTextInput(e, nameInput);
+                        document.getElementById("nanamer").textContent = nameInput;
+                    }
+                }
+            });
+        </script>
+    </body>
+</html>

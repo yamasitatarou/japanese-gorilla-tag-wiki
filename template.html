@@ -1,5 +1,6 @@
-<html>
+<html lang="ja">
   <head>
+    <meta charset="UTF-8">
     <title>日本人向けゴリラタグウィキ！</title>
     <link rel="icon" href="iconpng.ico">
     <style>
@@ -8,6 +9,7 @@
 	    background-image:url("background.png");
             background-attachment:fixed;
 	    font-family: "keinannmugimarujp";
+	    font-size:250% !important;
         }
 	@font-face{
 		font-family:"keinannmugimarujp";
@@ -23,6 +25,9 @@
 		}
 		#maincontent {
 			width:95% !important;
+		}
+		.site-title img {
+			height: 80px !important;
 		}
 		#h1 {
 			font-size:150% !important;
@@ -47,10 +52,19 @@
           text-align:center;
           margin:0;
         }
+        .site-title {
+          font-size:48px;
+        }
+        .site-title img {
+          height: 120px;
+          width: auto;
+          vertical-align: middle;
+        }
         #paddings,#homepage {
           margin:0;
         }
         #string {
+          display:inline;
           font-size:125%;
         }
         #blue {
@@ -58,16 +72,17 @@
           right:0;
           margin:auto;
           top:0;
+          width:25%;
         }
     </style>
   </head>
     <body>
-        <div id="maincontent"><font size="25%" id="homepage">Gorilla Tag Wiki in japanese</font>
+        <div id="maincontent"><span class="site-title" id="homepage"><img src="minilogo.png" alt="Gorilla Tag Wiki in japanese"></span>
             <br>
             <h1 id="paddings">
-                日本人向けゴリラタグウィキ<img src="blue.png" width="25%" id="blue">
+                日本人向けゴリラタグウィキ<img src="blue.png" alt="青いゴリラ" id="blue">
             </h1>
-            <span id="string">
+            <div id="string">
                 <br>
 		ヒント：ホームページに戻るには上の文字をクリックする
 		<br>
@@ -78,7 +93,7 @@
 		<br>
 		<hr>
 		<h1>テンプレート</h1>
-            </span>
+            </div>
         </div>
 	<script>
 		var homepage = document.getElementById("homepage");

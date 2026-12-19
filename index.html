@@ -1,5 +1,6 @@
-<html>
+<html lang="ja">
   <head>
+    <meta charset="UTF-8">
     <title>日本人向けゴリラタグウィキ！</title>
     <link rel="icon" href="iconpng.ico">
     <style>
@@ -19,11 +20,63 @@
 		background-attachment:fixed;
 		font-size:250% !important;
 		}
-		#paddings {
+		#paddings, .paddings {
 			font-size:150% !important;
 		}
 		#maincontent {
 			width:95% !important;
+			padding: 10px !important;
+			position: relative !important;
+			left: auto !important;
+			right: auto !important;
+			margin: 10px auto !important;
+			box-sizing: border-box;
+		}
+		.site-title {
+			font-size: 32px !important;
+		}
+		.site-title img {
+			height: 80px !important;
+		}
+		#blue {
+			position: static !important;
+			width: 60px !important;
+			height: auto !important;
+			display: inline-block !important;
+			margin-left: 10px !important;
+			vertical-align: middle !important;
+		}
+		#map, #update {
+			width: 45% !important;
+			max-width: 150px;
+			height: auto;
+			display: inline-block;
+			margin: 5px;
+		}
+		#message {
+			font-size:24px;
+			position: static !important;
+			left: auto !important;
+			white-space: normal !important;
+			display: inline-block;
+			margin-left: 10px;
+			color: #ff0000;
+		}
+		marquee img {
+			width: 80% !important;
+			max-width: 200px;
+			height: auto;
+		}
+		#string {
+			font-size: 100% !important;
+			display: block !important;
+		}
+		h1 {
+			font-size: 150% !important;
+		}
+		#center {
+			display: block;
+			margin: 10px 0;
 		}
 	}
 	@media only screen and (min-width:981px) {
@@ -45,10 +98,19 @@
           text-align:center;
           margin:0;
         }
-        #paddings {
+        .site-title {
+          font-size:48px;
+        }
+        .site-title img {
+          height: 120px;
+          width: auto;
+          vertical-align: middle;
+        }
+        #paddings, .paddings {
           margin:0;
         }
         #string {
+          display:inline;
           font-size:125%;
         }
         #blue {
@@ -56,22 +118,29 @@
           right:0;
           margin:auto;
           top:0;
+          width:25%;
+        }
+        #map, #update {
+          width:25%;
+        }
+        marquee img {
+          width:50%;
         }
         #message {
           position:absolute;
-          left:-100000;
+          left:-100000px;
           white-space:nowrap;
         }
     </style>
-    <meta name="google-site-verification" content="cOerZs5A9P_mG3rSWxL8g1JiBktC1NjVrkMGSUdqDOM" />
+    <meta name="google-site-verification" content="cOerZs5A9P_mG3rSWxL8g1JiBktC1NjVrkMGSUdqDOM">
   </head>
   <body>
-    <div id="maincontent"><font size="25%" id="paddings">Gorilla Tag Wiki in japanese</font>
+    <div id="maincontent"><span class="site-title" id="paddings"><img src="logo.png" alt="Gorilla Tag Wiki in japanese"></span>
       <br>
-      <h1 id="paddings">
-      日本人向けゴリラタグウィキ<img src="blue.png" width="25%" id="blue"><span id="message">くわぁ！！</span>
-      </h1> 
-      <span id="string">
+      <h1 class="paddings">
+      日本人向けゴリラタグウィキ<img src="blue.png" alt="青いゴリラ" id="blue"><span id="message">くわぁ！！</span>
+      </h1>
+      <div id="string">
       <br>
       <br>
       <span id="center">！注意！&emsp;このウィキは正しくない情報がある可能性があります</span>
@@ -81,13 +150,13 @@
       <br>
       ヒント：アイコンをクリックしてページに移る
       <br>
-      <img src="map.png" width="25%" id="map">&emsp;<img src=update.png width=25% id=update>
+      <img src="map.png" alt="マップページ" id="map">&emsp;<img src="update.png" alt="アップデートページ" id="update">
       <br>
       &emsp;マップ&emsp;アップデート
       <br>
       <h1>おすすめ！ビデオでアップデート解説！</h1>
       <br>
-      <marquee><img src=samune1.png width=50%><img src=samune2.png width=50%><img src=samune3.png width=50%></marquee>
+      <marquee><img src="samune1.png" alt="アップデート解説動画のサムネイル1"><img src="samune2.png" alt="アップデート解説動画のサムネイル2"><img src="samune3.png" alt="アップデート解説動画のサムネイル3"></marquee>
       <br>
       詳しくはこちらを<a href="https://youtube.com/@yamasitarou">タップまたはクリック！</a>
       <br>
@@ -96,7 +165,7 @@
       ミニゲームは<a href="https://gorillatagwiki.f5.si/game/">こちら</a>から！
       <br>
       ゴリラタグニュース専用サイトは<a href="https://gorillatagwiki.f5.si/news/">こちら</a>から！！
-      </span>
+      </div>
     </div>
     <!--ここからjavascript-->
     <script>
@@ -106,8 +175,67 @@
       blue.addEventListener("click",blueclick);
       //遊び要素
       function blueclick () {
-        //メッセージの位置同期
-        document.getElementById("message").style.left = document.getElementById("blue").getBoundingClientRect().left - 300;
+        //青いゴリラの近くで、見出しと重ならない位置にメッセージを表示
+        var message = document.getElementById("message");
+        var blueRect = blue.getBoundingClientRect();
+        var containerRect = document.getElementById("maincontent").getBoundingClientRect();
+        var messageWidth = message.offsetWidth;
+        var messageHeight = message.offsetHeight;
+        var preferredLeft = blueRect.left + blueRect.width * 0.25 - messageWidth;
+        var preferredTop = blueRect.top + blueRect.height * 0.42 - messageHeight / 2;
+        if (window.matchMedia("(max-width:980px)").matches) {
+          preferredTop = blueRect.bottom + 8;
+        }
+
+        //サイトタイトルとページ見出しの各行を取得
+        var textRects = Array.from(document.getElementById("paddings").getClientRects());
+        var heading = document.querySelector("h1.paddings");
+        var headingText = Array.from(heading.childNodes).find(function(node) {
+          return node.nodeType === Node.TEXT_NODE;
+        });
+        var range = document.createRange();
+        range.selectNodeContents(headingText);
+        textRects = textRects.concat(Array.from(range.getClientRects()));
+
+        function intersects(a, b) {
+          return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+        }
+
+        function findPosition(left) {
+          var tops = [preferredTop];
+          textRects.forEach(function(rect) {
+            tops.push(rect.top - messageHeight, rect.bottom);
+          });
+          var best = null;
+          tops.forEach(function(top) {
+            var candidate = {left:left, right:left + messageWidth, top:top, bottom:top + messageHeight};
+            if (top < 0 || left < containerRect.left || candidate.right > containerRect.right) {
+              return;
+            }
+            if (textRects.some(function(rect) { return intersects(candidate, rect); })) {
+              return;
+            }
+            var score = Math.abs(top - preferredTop);
+            if (best === null || score < best.score) {
+              best = {left:left, top:top, score:score};
+            }
+          });
+          return best;
+        }
+
+        var position = findPosition(preferredLeft);
+        //左側に適した空きがなければ、画像の右端にそろえる
+        var rightAligned = findPosition(blueRect.right - messageWidth);
+        if (rightAligned !== null) {
+          rightAligned.score += 100;
+          if (position === null || rightAligned.score < position.score) {
+            position = rightAligned;
+          }
+        }
+        if (position !== null) {
+          message.style.left = (position.left - containerRect.left) + "px";
+          message.style.top = (position.top - containerRect.top) + "px";
+        }
       }
       //マップ
       var maps = document.getElementById("map");
